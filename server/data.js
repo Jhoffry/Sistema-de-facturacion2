@@ -1,24 +1,17 @@
 const express = require('express');
 const app = express();
 const mysql = require('mysql2');
-require("dotenv.").config();
 const cors = require('cors');
 
 
-app.use(cors({
-  origin: ["http://localhost:3000",
-    process.env.FRONTEND_URL
-  ].filter(Boolean)
-}));
-
+app.use(cors());
 app.use(express.json());
 
 const db = mysql.createPool({
-  user: process.env.DB_USER || 'root',
-  host: process.env.DB_HOST || 'localhost',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'sistema_de_ventas_2',
-  port: Number(process.env.DB_PORT || 3306)
+  user: 'root',
+  host: 'localhost',
+  password: '',
+  database: 'sistema_de_ventas_2',
 });
 
 /*db.connect((err)=>{
@@ -272,10 +265,6 @@ app.get("/facturaDetalle/:id_factura", (req, res)=>{
 
 /*-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-const port = process.env.port || 3001;
-
-/*app.listen(port, ()=>{
-  console.log(`conectado en el puerto ${port}`);
-});*/
-
-module.exports = app;
+app.listen(3001, ()=>{
+  console.log("Conectado")
+});
